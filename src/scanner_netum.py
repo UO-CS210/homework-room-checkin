@@ -138,15 +138,14 @@ class _MacQuartzScannerReader(io.TextIOBase):
 
 
 class _LinuxEvdevScannerReader(io.TextIOBase):
-    """Exclusively grabs and reads the scanner's /dev/input/event* node on Linux."""
 
     def __init__(self, vid: int, pid: int):
-        self._dev = None
-        self._closed = True
         import evdev
         from evdev import ecodes
 
+        self._evdev = evdev
         self._ecodes = ecodes
+
         self._dev = None
         for path in evdev.list_devices():
             dev = evdev.InputDevice(path)
@@ -168,9 +167,9 @@ class _LinuxEvdevScannerReader(io.TextIOBase):
         for event in self._dev.read_loop():
             if event.type != self._ecodes.EV_KEY:
                 continue
-            key_event = self._ecodes.categorize(event)
+            key_event = self._evdev.categorize(event)
             if key_event.scancode in (self._ecodes.KEY_LEFTSHIFT, self._ecodes.KEY_RIGHTSHIFT):
-                shift = key_event.keystate != key_event.key_up
+                shift = key_event.keystate == key_event.key_down
                 continue
             if key_event.keystate == key_event.key_down:
                 if key_event.scancode in (
