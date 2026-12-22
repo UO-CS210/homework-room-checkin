@@ -173,7 +173,10 @@ class _LinuxEvdevScannerReader(io.TextIOBase):
                 shift = key_event.keystate != key_event.key_up
                 continue
             if key_event.keystate == key_event.key_down:
-                if key_event.scancode == self._ecodes.KEY_ENTER:
+                if key_event.scancode in (
+                        self._ecodes.KEY_ENTER,
+                        self._ecodes.KEY_KPENTER,
+                ):
                     buf.append("\n")
                     return "".join(buf)
                 code_name = key_event.keycode
