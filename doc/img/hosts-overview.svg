@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="0 0 756 554" width="756" height="554">
+  <defs>
+    <marker orient="auto" overflow="visible" markerUnits="strokeWidth" id="FilledArrow_Marker" stroke-linejoin="miter" stroke-miterlimit="10" viewBox="-1 -4 10 8" markerWidth="10" markerHeight="8" color="black">
+      <g>
+        <path d="M 8 0 L 0 -3 L 0 3 Z" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+      </g>
+    </marker>
+    <marker orient="auto" overflow="visible" markerUnits="strokeWidth" id="Arrow_Marker" stroke-linejoin="miter" stroke-miterlimit="10" viewBox="-1 -4 10 8" markerWidth="10" markerHeight="8" color="#7f8080">
+      <g>
+        <path d="M 8 0 L 0 -3 L 0 3 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      </g>
+    </marker>
+  </defs>
+  <g id="Canvas_1" stroke-dasharray="none" fill-opacity="1" stroke="none" stroke-opacity="1" fill="none">
+    <title>Canvas 1</title>
+    <rect fill="white" x="0" y="0" width="756" height="554"/>
+    <g id="Canvas_1_Layer_1">
+      <title>Layer 1</title>
+      <g id="Graphic_30">
+        <path d="M 463.34855 155.05075 C 435.28097 146.41016 446.4736 73.670525 491.2477 86.08203 C 495.4017 61.88804 547.46795 65.815 547.1276 86.08203 C 579.7747 60.16024 621.4957 111.84777 593.5115 137.76956 C 627.0912 150.33712 593.08776 218.0494 565.529 206.73828 C 563.3235 225.59122 514.0567 232.1887 509.7325 206.73828 C 481.8351 233.9181 423.6646 192.12761 463.34855 155.05075 Z" fill="white"/>
+        <path d="M 463.34855 155.05075 C 435.28097 146.41016 446.4736 73.670525 491.2477 86.08203 C 495.4017 61.88804 547.46795 65.815 547.1276 86.08203 C 579.7747 60.16024 621.4957 111.84777 593.5115 137.76956 C 627.0912 150.33712 593.08776 218.0494 565.529 206.73828 C 563.3235 225.59122 514.0567 232.1887 509.7325 206.73828 C 481.8351 233.9181 423.6646 192.12761 463.34855 155.05075 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Graphic_2">
+        <rect x="120.375" y="87.75" width="77.625" height="37.125" fill="white"/>
+        <rect x="120.375" y="87.75" width="77.625" height="37.125" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(125.375 97.0885)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="26.8525" y="15" xml:space="preserve">Pi</tspan>
+        </text>
+      </g>
+      <g id="Group_7">
+        <g id="Group_5">
+          <g id="Graphic_4">
+            <circle cx="86.16318" cy="95.45792" r="7.70792898316108" fill="#999"/>
+            <circle cx="86.16318" cy="95.45792" r="7.70792898316108" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Graphic_3">
+            <circle cx="86.16318" cy="95.45792" r="6.27389568396832" fill="white"/>
+            <circle cx="86.16318" cy="95.45792" r="6.27389568396832" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+        </g>
+        <g id="Graphic_6">
+          <rect x="83.92224" y="103.16583" width="4.4818736" height="13.044167" fill="#999"/>
+          <rect x="83.92224" y="103.16583" width="4.4818736" height="13.044167" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+      </g>
+      <g id="Line_8">
+        <path d="M 91.9483 100.55186 L 97 105 L 120.375 105.49334" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Line_9">
+        <line x1="219.0078" y1="29.98047" x2="219.0078" y2="226.84766" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.0,4.0" stroke-width="1"/>
+      </g>
+      <g id="Graphic_10">
+        <text transform="translate(120.2275 34.98047)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">Homework</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="20.432" y="33.448" xml:space="preserve">room</tspan>
+        </text>
+      </g>
+      <g id="Graphic_11">
+        <path d="M 90.80121 153.20914 L 89.63543 153.20914 C 88.05152 153.20914 86.7675 154.49315 86.7675 156.07707 L 86.7675 198.73754 C 86.7675 200.32145 88.05152 201.60547 89.63543 201.60547 L 171.81957 201.60547 C 173.40348 201.60547 174.6875 200.32145 174.6875 198.73754 L 174.6875 156.07707 C 174.6875 154.49315 173.40348 153.20914 171.81957 153.20914 L 119.83764 153.20914 C 119.78975 150.08264 117.24036 147.5629 114.10246 147.5629 L 96.53639 147.5629 C 93.39849 147.5629 90.8491 150.08264 90.80121 153.20914 Z" fill="white"/>
+        <path d="M 90.80121 153.20914 L 89.63543 153.20914 C 88.05152 153.20914 86.7675 154.49315 86.7675 156.07707 L 86.7675 198.73754 C 86.7675 200.32145 88.05152 201.60547 89.63543 201.60547 L 171.81957 201.60547 C 173.40348 201.60547 174.6875 200.32145 174.6875 198.73754 L 174.6875 156.07707 C 174.6875 154.49315 173.40348 153.20914 171.81957 153.20914 L 119.83764 153.20914 C 119.78975 150.08264 117.24036 147.5629 114.10246 147.5629 L 96.53639 147.5629 C 93.39849 147.5629 90.8491 150.08264 90.80121 153.20914 Z" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(91.7675 152.5629)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="2.943999" y="15" xml:space="preserve">SQLite db</tspan>
+        </text>
+      </g>
+      <g id="Graphic_12">
+        <path d="M 114.11371 178.45133 L 112.94793 178.45133 C 111.36402 178.45133 110.08 179.73534 110.08 181.31926 L 110.08 223.97973 C 110.08 225.56364 111.36402 226.84766 112.94793 226.84766 L 195.13207 226.84766 C 196.71598 226.84766 198 225.56364 198 223.97973 L 198 181.31926 C 198 179.73534 196.71598 178.45133 195.13207 178.45133 L 143.15014 178.45133 C 143.10225 175.32483 140.55286 172.80509 137.41496 172.80509 L 119.84889 172.80509 C 116.71099 172.80509 114.1616 175.32483 114.11371 178.45133 Z" fill="white"/>
+        <path d="M 114.11371 178.45133 L 112.94793 178.45133 C 111.36402 178.45133 110.08 179.73534 110.08 181.31926 L 110.08 223.97973 C 110.08 225.56364 111.36402 226.84766 112.94793 226.84766 L 195.13207 226.84766 C 196.71598 226.84766 198 225.56364 198 223.97973 L 198 181.31926 C 198 179.73534 196.71598 178.45133 195.13207 178.45133 L 143.15014 178.45133 C 143.10225 175.32483 140.55286 172.80509 137.41496 172.80509 L 119.84889 172.80509 C 116.71099 172.80509 114.1616 175.32483 114.11371 178.45133 Z" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(115.08 190.60237)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x=".12799908" y="15" xml:space="preserve">CSV dump</tspan>
+        </text>
+      </g>
+      <g id="Line_13">
+        <path d="M 141.98492 124.875 L 132.94922 134.625 L 131.91595 153.20914" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Graphic_14">
+        <rect x="275.13094" y="87.75" width="77.625" height="37.125" fill="white"/>
+        <rect x="275.13094" y="87.75" width="77.625" height="37.125" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(280.13094 87.8645)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="13.9645" y="15" xml:space="preserve">Relay</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="18.2525" y="33.448" xml:space="preserve">host</tspan>
+        </text>
+      </g>
+      <g id="Line_16">
+        <line x1="198" y1="106.3125" x2="265.23094" y2="106.3125" marker-end="url(#FilledArrow_Marker)" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Line_18">
+        <line x1="411.85938" y1="29.98047" x2="411.85938" y2="226.84766" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.0,4.0" stroke-width="1"/>
+      </g>
+      <g id="Graphic_21">
+        <path d="M 444.7417 178.45133 L 443.5759 178.45133 C 441.992 178.45133 440.70797 179.73534 440.70797 181.31926 L 440.70797 223.97973 C 440.70797 225.56364 441.992 226.84766 443.5759 226.84766 L 525.76004 226.84766 C 527.34395 226.84766 528.628 225.56364 528.628 223.97973 L 528.628 181.31926 C 528.628 179.73534 527.34395 178.45133 525.76004 178.45133 L 473.7781 178.45133 C 473.7302 175.32483 471.18083 172.80509 468.04293 172.80509 L 450.47686 172.80509 C 447.33896 172.80509 444.78957 175.32483 444.7417 178.45133 Z" fill="white"/>
+        <path d="M 444.7417 178.45133 L 443.5759 178.45133 C 441.992 178.45133 440.70797 179.73534 440.70797 181.31926 L 440.70797 223.97973 C 440.70797 225.56364 441.992 226.84766 443.5759 226.84766 L 525.76004 226.84766 C 527.34395 226.84766 528.628 225.56364 528.628 223.97973 L 528.628 181.31926 C 528.628 179.73534 527.34395 178.45133 525.76004 178.45133 L 473.7781 178.45133 C 473.7302 175.32483 471.18083 172.80509 468.04293 172.80509 L 450.47686 172.80509 C 447.33896 172.80509 444.78957 175.32483 444.7417 178.45133 Z" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(445.70797 181.37837)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x=".12799908" y="15" xml:space="preserve">CSV dump</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="4.143999" y="33.448" xml:space="preserve">versioned</tspan>
+        </text>
+      </g>
+      <g id="Graphic_23">
+        <rect x="433.83594" y="87.75" width="101.66406" height="37.125" fill="white"/>
+        <rect x="433.83594" y="87.75" width="101.66406" height="37.125" stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <text transform="translate(438.83594 87.8645)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="20.048031" y="15" xml:space="preserve">Teams/</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="7.008031" y="33.448" xml:space="preserve">Sharepoint</tspan>
+        </text>
+      </g>
+      <g id="Line_24">
+        <line x1="352.75594" y1="106.3125" x2="423.93594" y2="106.3125" marker-end="url(#FilledArrow_Marker)" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Graphic_25">
+        <text transform="translate(235.87473 83.11963)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="5968559e-19" y="15" xml:space="preserve">pull</tspan>
+        </text>
+      </g>
+      <g id="Graphic_26">
+        <text transform="translate(366.14784 83.11963)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">push</tspan>
+        </text>
+      </g>
+      <g id="Graphic_27">
+        <text transform="translate(290.23944 34.98047)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">faculty</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="4.128" y="33.448" xml:space="preserve">office</tspan>
+        </text>
+      </g>
+      <g id="Line_29">
+        <line x1="484.66797" y1="124.875" x2="484.66797" y2="178.45133" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Graphic_31">
+        <text transform="translate(445.70797 34.98047)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="6.672" y="15" xml:space="preserve">cloud</tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="24868996e-20" y="33.448" xml:space="preserve">backed</tspan>
+        </text>
+      </g>
+      <g id="Graphic_32">
+        <text transform="translate(56.02718 248.72656)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">Pi periodically </tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="33.448" xml:space="preserve">dumpes SQLite </tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="51.895996" xml:space="preserve">database to CSV file</tspan>
+        </text>
+      </g>
+      <g id="Graphic_33">
+        <text transform="translate(235.87473 248.72656)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">Hourly pull/push from </tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="33.448" xml:space="preserve">Pi to cloud-accessible, </tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="51.895996" xml:space="preserve">versioned file</tspan>
+        </text>
+      </g>
+      <g id="Graphic_34">
+        <text transform="translate(445.70797 248.72656)" fill="black">
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="15" xml:space="preserve">Faculty access CSV file </tspan>
+          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="0" y="33.448" xml:space="preserve">through Teams</tspan>
+        </text>
+      </g>
+      <g id="Line_35">
+        <line x1="198" y1="199.82637" x2="430.80797" y2="199.82637" marker-end="url(#Arrow_Marker)" stroke="#7f8080" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.0,4.0" stroke-width="1"/>
+      </g>
+      <g id="Graphic_36">
+        <circle cx="313.40578" cy="199.82637" r="14.2300227381436" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Line_37">
+        <line x1="313.8367" y1="124.875" x2="313.4876" y2="185.5966" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+      <g id="Graphic_38">
+        <text transform="translate(321.86375 177.05637)" fill="black">
+          <tspan font-family="Andale Mono" font-size="12" fill="black" x="2.1004848" y="11" xml:space="preserve">rclone</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>

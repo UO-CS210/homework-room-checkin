@@ -11,6 +11,9 @@ import io
 import serial
 import serial.tools.list_ports
 
+# Local modules
+import audio_response as response
+
 import logging
 logging.basicConfig(level=logging.DEBUG)
 log = logging.getLogger(__name__)
@@ -76,8 +79,10 @@ def scan_loop(scans: io.TextIOBase):
             scan = scan.strip()
             uo_idnum = extract_UO_ID(scan)
             sql_write_record(scan, uo_idnum)
+            response.success()
         except ValueError:
             log.warning(f"Did not recognize UO id (95xxxxxxx) in |{scan}|")
+            response.failure()
 
 
 
