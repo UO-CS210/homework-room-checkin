@@ -13,23 +13,24 @@ A Raspberry Pi 3 Model B runs a Python application that reads a Netum SA5 USB ba
 - Netum scanner: USB ID `26f1:d101`, Linux HID keyboard, `/dev/input/by-id/usb-usbd_USB_HID_KEYBOARD_000000-event-kbd` (event number may change).
 - `sudo .venv/bin/python src/test_scanner.py` successfully returned a full scan including newline, before moving the checkout.
 - `uv sync` succeeded after installing Python development headers; `evdev` imported in the project environment.
-- Application checkout moved from `/home/michal/checkin` to `/opt/checkin`. Python launches from there under the service account, but scanner access is **not yet working** under that account.
+- Application checkout moved from `/home/michal/checkin` to `/opt/checkin`. Scanner test now succeeds as unprivileged `checkin` service account.
+- Full `checkin.py` application run as `checkin` produced success and invalid-format audio responses.
 
 **Not yet verified / incomplete**
-- udev rule has **not** changed the scanner device's group from `input` to `checkin-scanner` as of the last test.
-- Full scan-to-SQLite workflow as `checkin` user; persistent data permissions and paths.
+- SQLite records and UTC timestamps after the full application test; persistent data permissions and paths.
+- CSV export on Mac and Pi, including consistency and atomic publication.
 - `systemd` service, automatic startup/restart, STOP barcode-triggered poweroff, and shutdown authorization.
 - Scheduled CSV export and synchronization to another server.
-- Audio acknowledgment (possible short duck quack on successful commit, distinct invalid/error sounds); no speaker connected/tested yet.
+- Audio success (quack) and invalid-format failure sounds **were heard** from the running Pi application; database commit timing relative to sound still needs checking.
 
 ## Accounts and groups
 
 | Identity | Role | Status |
 |---|---|---|
 | `michal` | SSH and maintenance administrator; existing `sudo` user | Confirmed member of `checkin-admin`; also currently member of `input` and other Pi groups |
-| `checkin` | Noninteractive service account intended to run scanning application | Created, UID 999, primary group `checkin` (GID 985); added to `checkin-scanner` afterward, but recheck membership |
+| `checkin` | Noninteractive service account intended to run scanning application | Created, UID 999, primary group `checkin` (GID 985); confirmed member of `checkin-scanner` and `audio` |
 | `checkin-admin` | Future shared maintenance group | Created, GID 1002; `michal` is a member |
-| `checkin-scanner` | Narrow permission to scanner event device | Created, GID 1003; `checkin` reportedly added |
+| `checkin-scanner` | Narrow permission to scanner event device | Created, GID 1003; `checkin` membership verified |
 | Additional administrator | Possibly department head, with separate login and `checkin-admin` membership | **Not created** |
 
 Check:
@@ -121,32 +122,50 @@ sudo -u checkin /opt/checkin/.venv/bin/python src/test_scanner.py
 
 Expected output after a scan: `Received: '...\n'`. Do not put actual student identifiers in public logs or repositories. Ctrl+C exits the test.
 
-### Current blocker: udev permissions
+### Resolved: scanner udev permissions
 
-A rule was created in `/etc/udev/rules.d/70-checkin-scanner.rules`. Original form:
-
-```udev
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="26f1", ATTRS{idProduct}=="d101", GROUP="checkin-scanner", MODE="0660"
-```
-
-After examining `udevadm info -a`, the proposed revision was:
+The original `/etc/udev/rules.d/70-checkin-scanner.rules` matched, but Raspberry Pi OS's `/usr/lib/udev/rules.d/99-com.rules` later reassigned the device to group `input`. `udevadm test` showed both assignments. The rule was renamed to **`/etc/udev/rules.d/99-z-checkin-scanner.rules`**, so its assignment runs last:
 
 ```udev
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="26f1", ATTRS{id/product}=="d101", GROUP="checkin-scanner", MODE="0660"
 ```
 
-The `id/vendor` and `id/product` attributes were seen together on the scanner's `input2` parent. **But the last observed permissions still were `crw-rw---- root input`, not `root checkin-scanner`.** Do not mark this resolved.
+After reloading udev rules and physically unplugging/reconnecting the scanner, the real device showed:
 
-Next diagnostic steps (no blind changes):
-
-```sh
-cat /etc/udev/rules.d/70-checkin-scanner.rules
-id checkin
-ls -lL /dev/input/by-id/usb-usbd_USB_HID_KEYBOARD_000000-event-kbd
-sudo udevadm test "$(udevadm info -q path -n /dev/input/by-id/usb-usbd_USB_HID_KEYBOARD_000000-event-kbd)" 2>&1 | grep -E 'checkin|GROUP|rules'
+```text
+crw-rw---- 1 root checkin-scanner ...
 ```
 
-Inspect which rules match and which group assignment wins. If editing a rule, reload with `sudo udevadm control --reload-rules`, then unplug/replug the scanner and inspect actual device permissions. A late-numbered rule such as `99-checkin-scanner.rules` was suggested as a possible fix but not confirmed. Do not assume the event device is always `/dev/input/event2`.
+Successful non-root test:
+
+```sh
+sudo -u checkin /opt/checkin/.venv/bin/python /opt/checkin/src/test_scanner.py
+```
+
+It returned a complete test barcode with trailing newline. The event number may change; use the `/dev/input/by-id/...` symlink for checks. To verify later:
+
+```sh
+id checkin
+ls -lL /dev/input/by-id/usb-usbd_USB_HID_KEYBOARD_000000-event-kbd
+```
+
+If rules change, use `sudo udevadm control --reload-rules` and reconnect the scanner. `udevadm test` shows rule order but does not itself apply permissions.
+
+### Resolved: audio device access
+
+The Python `sounddevice` package initially failed to import because the system PortAudio library was absent. Installed:
+
+```sh
+sudo apt install libportaudio2
+```
+
+PortAudio then loaded, but showed no devices under `checkin`. ALSA's `aplay -l` showed `card 0: Headphones [bcm2835 Headphones]` and HDMI audio. Added the service account to the standard `audio` group:
+
+```sh
+sudo usermod -aG audio checkin
+```
+
+Afterward, `sounddevice.query_devices()` as `checkin` listed `bcm2835 Headphones`, `sysdefault`, `default`, and `dmix`. Running the full application produced audible quack and invalid-format failure sounds. This verifies playback, **not yet the database contents or that playback occurs strictly after commit**.
 
 ## SQLite and CSV conventions
 
@@ -160,6 +179,16 @@ Inspect which rules match and which group assignment wins. If editing a rule, re
 - The scan loop extracts a UO ID with a pattern of `95` followed by seven digits and writes `raw_scan` and `student_id`. Successful insertion should be acknowledged only **after the transaction commits**.
 - CSV export should preserve timestamps unchanged and ideally write to a temporary file in the same directory, then atomically replace the published CSV using `os.replace()`.
 - Planned: periodically export a complete CSV and synchronize outward to another server. Sync tool and service/timer are **not yet configured**.
+
+### CSV consistency and atomic delivery: review next session
+
+Three separate guarantees need consideration:
+
+1. **Consistent SQLite read:** A `SELECT` inside a read transaction provides a coherent snapshot, even if scans write concurrently. Verify transaction behavior in the actual export code. SQLite coordinates readers/writers; journal mode (rollback journal vs WAL) affects whether a reader briefly delays a writer. WAL generally allows concurrent reads and writes, though long-lived readers can delay checkpoints.
+2. **Atomic local CSV publication:** Write a complete CSV to a temporary file **in the destination directory**, flush/close it, then use `os.replace(temp_path, final_path)`. A reader sees the old or new complete file, not a half-written file. Add cleanup on exception; for power-loss durability, consider `fsync` on file and containing directory.
+3. **Atomic transfer to another host:** Copy/synchronize to a temporary name on the **destination filesystem**, verify success, then rename into place there. A local atomic rename alone does not guarantee a remote reader sees an atomic update. Exact method depends on whether transfer is via `rsync`/SSH, Syncthing, or a university-managed share; verify the destination semantics.
+
+These are **design notes**, not yet implemented or tested. The Mac CSV export test is planned before the Pi test.
 
 ## Startup, stopping, shutdown
 
@@ -190,16 +219,16 @@ Suggested service design: run as `User=checkin`, from `/opt/checkin`, with `Rest
 ## User feedback and physical setup
 
 - Scanner's built-in beep confirms barcode decoding, **not** database acceptance.
-- Preferred direction: a short duck-quack success sound (Oregon Ducks mascot), distinct error tones for invalid ID and database failure; optional startup-ready indication.
-- Avoid custom GPIO wiring. Pi 3 has a 3.5 mm analog audio output; try scavenged powered speakers, or inexpensive Creative Pebble-style powered speakers. No audio hardware/software integration verified yet.
+- **Verified:** Running the application on the Pi as `checkin` plays a duck-quack sound for a valid-format scan and a mechanical failure sound for an invalid-format scan. Confirm the success sound follows a committed SQLite write.
+- Avoid custom GPIO wiring. The Pi 3 analog 3.5 mm output is working; a permanent speaker arrangement is still a physical setup decision. A separate database-error sound and startup-ready signal remain optional ideas.
 - The Pi's original Model 3 B Wi-Fi is 2.4 GHz. Home Wi-Fi and `checkin.local` SSH work. University network access may require Ethernet or institutional device registration; not yet tested.
 
 ## Suggested next milestones
 
-1. Diagnose udev rule ordering/matching; confirm `root:checkin-scanner` on scanner event device.
-2. Run `src/test_scanner.py` successfully as `checkin` without root.
-3. Verify `/var/lib/checkin` permissions, `.env` paths, and scan-to-SQLite writes as `checkin`.
+1. Verify successful scans create the expected SQLite rows and UTC timestamps; confirm `/var/lib/checkin` permissions and `.env` paths.
+2. Test CSV export on the Mac, then on the Pi as `checkin`; inspect snapshot consistency and local atomic replacement.
+3. Choose and test atomic delivery to the remote host.
 4. Implement and test shutdown barcode semantics without actually powering off the development Mac.
 5. Install and test `systemd` service, including failure recovery and controlled shutdown.
-6. Add audible acknowledgments, CSV export timer, and outbound synchronization.
+6. Configure scheduled CSV exports and outbound synchronization.
 7. Document university network setup and add a second administrator when needed.
