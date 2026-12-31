@@ -1,33 +1,49 @@
+"""Dump SQLite database to CSV file.
+We will place checkins.csv into the same directory
+as the SQL file, based on paths in .env
+
+
+"""
+
+
 import csv
 import os
-import sqlite3
-from pathlib import Path
-
+import pathlib
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(PROJECT_ROOT / ".env")
+from sqlite_db import CheckinDB
 
-DB_PATH = PROJECT_ROOT / os.environ["DB_PATH"]
-CSV_PATH = PROJECT_ROOT / "csv" / "checkins.csv"
+import logging
+logging.basicConfig(level=logging.DEBUG)
+log = logging.getLogger(__name__)
+
+load_dotenv()
+db_env = os.environ.get("DB_PATH")
+if not db_env:
+    raise RuntimeError("DB_PATH environment variable not set")
+
+DB_PATH = pathlib.Path(db_env)
+TMP_PATH = DB_PATH.with_name("checkins.csv.tmp")
+CSV_PATH = DB_PATH.with_name("checkins.csv")
+
+log.debug(f"DB_PATH: {DB_PATH}, TMP_PATH: {TMP_PATH}, CSV_PATH: {CSV_PATH}")
 
 
 def export_csv():
-    CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with CheckinDB(autocheckpoint=True) as db:
+            with open(TMP_PATH, "w", newline="") as f:
+                writer = csv.writer(f)
+                # Headers
+                writer.writerow(["tx","UOID","Time"])
+                # Database records
+                writer.writerows(db.checkpoint_and_fetch_all())
+        os.replace(TMP_PATH, CSV_PATH)
+        print(f"Exported database to {CSV_PATH}")
+    except Exception as e:
+        # Not sure what to anticipate here
+        raise e
 
-    with sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True) as conn:
-        cursor = conn.execute("SELECT * FROM checkins")
-
-        with open(CSV_PATH, "w", newline="") as f:
-            writer = csv.writer(f)
-
-            # Column headings
-            writer.writerow([col[0] for col in cursor.description])
-
-            # Database records
-            writer.writerows(cursor)
-
-    print(f"Exported database to {CSV_PATH}")
 
 
 if __name__ == "__main__":

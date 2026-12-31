@@ -10,6 +10,7 @@ A Raspberry Pi 3 Model B runs a Python application that reads a Netum SA5 USB ba
 - Raspberry Pi OS Lite / Debian GNU/Linux 13 (trixie), Python 3.13.5, 64-bit ARM environment.
 - Hostname `checkin`; SSH from the Mac using `ssh michal@checkin.local` on the home network.
 - Anker USB-A 5V/3A supply with Micro-USB cable: `vcgencmd get_throttled` returned `0x0` after power cycling. Recheck with peripherals attached.
+  - An "official" Raspberry Pi 3 power supply (2.5A, 5.1V) has been located.  TBD: Test for underpower with all peripherals attached, including during a scan.
 - Netum scanner: USB ID `26f1:d101`, Linux HID keyboard, `/dev/input/by-id/usb-usbd_USB_HID_KEYBOARD_000000-event-kbd` (event number may change).
 - `sudo .venv/bin/python src/test_scanner.py` successfully returned a full scan including newline, before moving the checkout.
 - `uv sync` succeeded after installing Python development headers; `evdev` imported in the project environment.
@@ -177,6 +178,7 @@ Afterward, `sounddevice.query_devices()` as `checkin` listed `bcm2835 Headphones
 
 - `CREATE TABLE IF NOT EXISTS` does not alter an existing table. During prototyping, recreate the test database if changing its schema, but **never delete real records without a backup**.
 - The scan loop extracts a UO ID with a pattern of `95` followed by seven digits and writes `raw_scan` and `student_id`. Successful insertion should be acknowledged only **after the transaction commits**.
+    - The loop is now interrupted by a special barcode "CMD::86".  Return status 86 from the scan loop function triggers main program to exit with code 86, which the script running the checkin app can interpret as a command to shut down the Pi. 
 - CSV export should preserve timestamps unchanged and ideally write to a temporary file in the same directory, then atomically replace the published CSV using `os.replace()`.
 - Planned: periodically export a complete CSV and synchronize outward to another server. Sync tool and service/timer are **not yet configured**.
 
@@ -195,6 +197,7 @@ These are **design notes**, not yet implemented or tested. The Mac CSV export te
 **Currently:** There is no confirmed installed `checkin.service`. Do not assume powering on automatically starts the Python application.
 
 **Planned operating model:** Pi running normally means it is scanning. A special barcode such as `CHECKIN:SHUTDOWN` should cause an orderly OS shutdown. The scan loop should return a distinct reason for intentional shutdown; unexpected EOF or crashes should cause a nonzero exit so `systemd` can restart the application. The shutdown request needs narrowly scoped authorization; do not run the entire application as root. All of this is **design, not yet implemented**.
+    - 31 December, shutdown barcode "CMD::86" will is recognized by the Python program as a signal to terminate and return code 86 to invoking process. 
 
 **Safe manual shutdown now:**
 
@@ -222,6 +225,7 @@ Suggested service design: run as `User=checkin`, from `/opt/checkin`, with `Rest
 - **Verified:** Running the application on the Pi as `checkin` plays a duck-quack sound for a valid-format scan and a mechanical failure sound for an invalid-format scan. Confirm the success sound follows a committed SQLite write.
 - Avoid custom GPIO wiring. The Pi 3 analog 3.5 mm output is working; a permanent speaker arrangement is still a physical setup decision. A separate database-error sound and startup-ready signal remain optional ideas.
 - The Pi's original Model 3 B Wi-Fi is 2.4 GHz. Home Wi-Fi and `checkin.local` SSH work. University network access may require Ethernet or institutional device registration; not yet tested.
+  - Tested December 30 at UO.  Confirmed that both office Linux box (Antar in room 243) and Pi connected by ethernet in room 120 are on subnet 6, with Antar able to reach the Pi as "checkin.local".  `ssh` from Antar to Checkin successful, with `poweroff` command issued through `ssh`. 
 
 ## Suggested next milestones
 
@@ -229,6 +233,7 @@ Suggested service design: run as `User=checkin`, from `/opt/checkin`, with `Rest
 2. Test CSV export on the Mac, then on the Pi as `checkin`; inspect snapshot consistency and local atomic replacement.
 3. Choose and test atomic delivery to the remote host.
 4. Implement and test shutdown barcode semantics without actually powering off the development Mac.
+   - Documentation says MacOS does not have "poweroff" command, but does have "shutdown" as on linux.  Thus a script that uses "poweroff" will not accidentally shut down the current MacOS development machine, although it's a sketchy development practice to depend on that.   Resolved:  The Python program returns code 86 when it reads a special QR code.  Shutdown will be handled by the invoking process. 
 5. Install and test `systemd` service, including failure recovery and controlled shutdown.
 6. Configure scheduled CSV exports and outbound synchronization.
 7. Document university network setup and add a second administrator when needed.
