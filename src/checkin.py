@@ -65,7 +65,7 @@ def extract_UO_ID(line: str) -> str:
 
 def main():
     scans: io.IOBase = scanner.open_scanner()
-
+    response.startup()
     exit_code = scan_loop(scans)
     response.shutdown()
     sys.exit(exit_code)
