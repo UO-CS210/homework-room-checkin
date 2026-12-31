@@ -11,13 +11,20 @@ import soundfile as sf
 src = Path(__file__).resolve().parent
 success_wav = src / 'audio' / 'success.wav'
 failure_wav = src / 'audio' / 'failure.wav'
+shutdown_wav = src / 'audio' / 'shutdown.wav'
 
 success_wav, success_rate = sf.read(success_wav)
 failure_wav, failure_rate = sf.read(failure_wav)
+shutdown_wav, shutdown_rate = sf.read(shutdown_wav)
 
 def success():
     sd.play(success_wav)
 
 def failure():
     sd.play(failure_wav)
+
+def shutdown():
+    sd.play(shutdown_wav)
+    sd.wait()
+
 

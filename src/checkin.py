@@ -67,6 +67,7 @@ def main():
     scans: io.IOBase = scanner.open_scanner()
 
     exit_code = scan_loop(scans)
+    response.shutdown()
     sys.exit(exit_code)
     
 
